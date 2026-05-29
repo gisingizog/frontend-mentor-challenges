@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Blog preview card</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    @font-face {
+      font-family: "FigTree";
+      src: url("./assets/fonts/static/Figtree-Medium.ttf") format("truetype");
+    }
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body{
+      background-color: rgb(255, 232, 61);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: "Figtree", sans-serif;
+    }
+    .main-container{
+      background-color: white;
+      width: 20%;
+      height: auto;
+      border: 1px solid black;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      justify-content: center;
+      box-shadow: 10px 10px black;
+    }
+    .image{
+      border-radius: 10px;
+    }
+    .image-tag{
+      font-weight: bold;
+      height: auto;
+      width: 90px;
+      background-color: rgb(255, 232, 61);
+      padding: 5px;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .foundations{
+      color: gray;
+    }
+    .author-details{
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .author-name{
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <img src="./assets/images/illustration-article.svg" alt="illustration-article" class="image">
+    <div class="image-tag">Learning</div>
+    <p>Published <time datetime="21 Dec 2023">21 Dec 2023</time></p>
+    <h2>HTML & CSS foundations</h2>
+    <p class="foundations">These languages are the backbone of every website, defining structure, content and presentation</p>
+    <div class="author-details">
+      <img src="./assets/images/image-avatar.webp" alt="author-image" class="author-image">
+      <p class="author-name">Greg Hooper</p>
+    </div>
+  </div>
+</body>
+</html>
