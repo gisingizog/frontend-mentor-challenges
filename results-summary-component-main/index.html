@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Results summary component</title>
+
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/HankenGrotesk-VariableFont_wght.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body{
+      background-color: hsl(221, 100%, 96%);
+      color: hsl(0, 0%, 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Hanken Grotesk", sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+    }
+    .main-container{
+      background-color: #fff;
+      min-height: 400px;
+      display: flex;
+      flex-direction: row;
+      border-radius: 30px;
+      overflow: hidden;
+    }
+
+    .main-container>*{
+      width: 50%;
+      border-radius: 30px;
+      padding: 30px;
+    }
+    .result-section{
+      padding: 30px 70px;
+      background: linear-gradient(to bottom,hsl(252, 100%, 67%) 10%, hsl(241, 81%, 54%)90%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    #result-title{
+      color: hsl(241, 100%, 89%);
+      text-transform: capitalize;
+    }
+
+    #word{
+      font-size: 25px;
+    }
+    #score-section{
+      color: hsl(241, 100%, 89%);
+      background: linear-gradient(to bottom, hsla(17, 17%, 8%, 0.4) 10%, hsla(17, 17%, 8%, 0) 90%);      padding: 40px 60px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      text-justify: center;
+      border-radius: 100%;
+    }
+    #score{
+      color: hsl(0, 0%, 100%);
+      font-size: 50px;
+      font-weight: 700;
+    }
+    #message{
+      font-size: 16px;
+      color: hsl(241, 100%, 89%);
+      text-align: center;
+      text-wrap: balance;
+      max-width: 300px;
+      line-height: 1.6;
+      margin: 0 auto;
+    }
+
+    .summary-section{
+      background-color: hsl(0, 0%, 100%);
+      color: black;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .summary-section>h4{
+      font-size: 20px;
+    }
+    .category{
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .category-element{
+      display: inherit;
+      justify-content: space-between;
+      text-align: center;
+      padding: 10px 20px;
+      height: 20%;
+      width: 100%;
+      border-radius: 10px;
+      background-color: red;
+    }
+
+    .category-name{
+      display: inherit;
+      flex-direction: row;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .category-name{
+      color: lightgray;
+    }
+    #continue-button{
+      text-align: center;
+      padding: 15px;
+      border-radius: 25px;
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      background-color: hsl(224, 30%, 27%);
+    }
+
+    @media(max-width: 600px){
+      .main-container{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+      }
+      .main-container>*{
+        width: 90%;
+      }
+    }
+  </style>
+  </script>
+</head>
+<body>
+  <div class="main-container">
+    <section class="result-section">
+      <h4 id="result-title">Your result</h4>
+      <div id="score-section"><span id="score">76</span> of 100</div>
+      <h5 id="word">Great</h5>
+      <p id="message">You scored higher than 65% of the people who have taken these tests</p>
+    </section>
+    <section class="summary-section">
+      <h4 id="summary-title">Summary</h4>
+      <ul class="category">
+      </ul>
+      <button id="continue-button">Continue</button>
+    </section>
+  </div>
+</body>
+<script>
+  const categories = [
+    {title: "Reaction", score: 80, icon: "./assets/images/icon-reaction.svg", color: "hsl(0, 100%, 67%)"},
+    {title: "Memory", score: 92, icon: "./assets/images/icon-memory.svg", color: "hsl(39, 100%, 56%)"},
+    {title: "Verbal", score: 61, icon: "./assets/images/icon-verbal.svg", color: "hsl(166, 100%, 37%)"},
+    {title: "Visual", score: 72, icon: "./assets/images/icon-visual.svg", color: "hsl(234, 85%, 45%)"}    
+];
+
+const list = document.querySelector(".category");
+
+categories.forEach(({title, score, icon, color})=>{
+    const li = document.createElement("li");
+    li.classList.add("category-element")
+    li.style.backgroundColor = color.replace(")",", 0.08").replace("hsl", "hsla");
+
+    const div = document.createElement("div");
+    div.classList.add("category-name");
+
+    const img = document.createElement("img");
+    img.src = icon;
+    img.alt = "category-icon";
+
+    const categoryName = document.createElement("h5");
+    categoryName.textContent = title;
+    categoryName.style.color = color;
+    div.append(img, categoryName);
+
+    const categoryScore = document.createElement("h5");
+    const span = document.createElement("span");
+    span.classList.add("category-score");
+    span.textContent = score;
+    categoryScore.style.color = "gray";
+    span.style.color = "hsl(224, 30%, 27%)";
+    categoryScore.append(span, " / 100");
+    
+    li.append(div, categoryScore);
+    list.appendChild(li);
+});
+
+</script>
+</html>
